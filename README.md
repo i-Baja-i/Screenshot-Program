@@ -13,6 +13,8 @@ dotnet run --project ScreenGrabber/ScreenGrabber.csproj -c Release --no-build
 
 You can also open `ScreenGrabber.slnx` in Visual Studio and start the `ScreenGrabber` project.
 
+Release contains the built application and requires only a folder and to run the exe.
+
 ## Capture a screenshot
 
 - **Select area** lets you drag a rectangle around part of the screen.
