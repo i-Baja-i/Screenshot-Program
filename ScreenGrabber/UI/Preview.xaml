@@ -1,0 +1,31 @@
+<Window x:Class="ScreenGrabber.UI.Preview" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStyle="None" ResizeMode="NoResize"
+ AllowsTransparency="True" Background="Transparent" Topmost="True" ShowActivated="False"
+ ShowInTaskbar="False" Width="324" Height="237" FontFamily="Segoe UI" Title="Screenshot saved">
+  <Window.Resources><ResourceDictionary Source="Styles.xaml"/></Window.Resources>
+  <Border CornerRadius="4" BorderBrush="#55565A" BorderThickness="1" Background="#242528" Padding="8" Cursor="Hand"
+    MouseLeftButtonUp="OpenImage" MouseRightButtonUp="Dismiss" MouseEnter="Pause" MouseLeave="Resume"
+    ToolTip="Show in File Explorer">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="155"/>
+        <RowDefinition/>
+      </Grid.RowDefinitions>
+      <Border CornerRadius="2" Background="#17181B">
+        <Image x:Name="Thumbnail" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+      </Border>
+      <Button Click="Dismiss" VerticalAlignment="Top" HorizontalAlignment="Right" Width="28" Height="28"
+        Margin="7" Padding="0" ToolTip="Dismiss" AutomationProperties.Name="Dismiss">
+        <Path Stroke="#EDEDED" StrokeThickness="1.5" Data="M0,0 L10,10 M10,0 L0,10"/>
+      </Button>
+      <DockPanel Grid.Row="1" Margin="8,5,8,0">
+        <Path DockPanel.Dock="Right" Data="M1,5 L1,3 Q1,2 2,2 H7 L9,4 H17 V15 H1 Z M1,7 H17"
+          Stroke="#D5BD90" StrokeThickness="1.7" VerticalAlignment="Center" Margin="10,0,4,0"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="NameLine" FontSize="14" Foreground="#F0F0F0" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="SizeLine" Style="{StaticResource Detail}"/>
+        </StackPanel>
+      </DockPanel>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,14 @@
+# Build and publish output
+[Bb]in/
+[Oo]bj/
+artifacts/
+dist/
+TestResults/
+
+# Local tools and IDE settings
+.local/
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
